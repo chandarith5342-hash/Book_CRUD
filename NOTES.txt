@@ -1,0 +1,28 @@
+To get started, run the following SQL commands in phpMyAdmin's SQL tab
+(you can reuse the same 'misc' database and 'fred' user from the Users app,
+or create a fresh database - either works):
+
+CREATE DATABASE misc CHARACTER SET=utf8mb4;
+CREATE USER 'fred'@'localhost' IDENTIFIED BY 'zap';
+GRANT ALL ON misc.* TO 'fred'@'localhost';
+CREATE USER 'fred'@'127.0.0.1' IDENTIFIED BY 'zap';
+GRANT ALL ON misc.* TO 'fred'@'127.0.0.1';
+
+USE misc; (Or select misc in phpMyAdmin)
+
+CREATE TABLE books (
+   book_id INTEGER NOT NULL
+     AUTO_INCREMENT,
+   title VARCHAR(150) NOT NULL,
+   author VARCHAR(100) NOT NULL,
+   genre VARCHAR(50),
+   year INTEGER,
+   price DECIMAL(6,2),
+   PRIMARY KEY(book_id),
+   INDEX(title)
+) ENGINE=InnoDB CHARSET=utf8mb4;
+
+-- Optional: a couple of sample rows to test with
+INSERT INTO books (title, author, genre, year, price) VALUES
+   ('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', 1937, 12.99),
+   ('Dune', 'Frank Herbert', 'Science Fiction', 1965, 15.50);
